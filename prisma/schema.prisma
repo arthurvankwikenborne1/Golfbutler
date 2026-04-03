@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String          @id @default(cuid())
+  name          String?
+  email         String          @unique
+  password      String
+  role          String          @default("CUSTOMER") // "ADMIN" | "CUSTOMER"
+  company       String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  customerPrices CustomerPrice[]
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id             String          @id @default(cuid())
+  name           String
+  slug           String          @unique
+  description    String?
+  imageUrl       String?
+  brand          String?
+  sku            String?         @unique
+  basePrice      Float           @default(0)
+  stock          Int             @default(0)
+  active         Boolean         @default(true)
+  categoryId     String?
+  category       Category?       @relation(fields: [categoryId], references: [id])
+  customerPrices CustomerPrice[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+// Klant-specifieke prijs per product
+model CustomerPrice {
+  id        String  @id @default(cuid())
+  userId    String
+  productId String
+  price     Float
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}

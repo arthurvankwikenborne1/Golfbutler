@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  body {
+    @apply bg-golf-cream text-golf-dark font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-golf-green text-white px-6 py-3 rounded-sm font-medium tracking-wide
+           hover:bg-golf-green-light transition-colors duration-200
+           focus:outline-none focus:ring-2 focus:ring-golf-gold focus:ring-offset-2;
+  }
+  .btn-secondary {
+    @apply border border-golf-green text-golf-green px-6 py-3 rounded-sm font-medium tracking-wide
+           hover:bg-golf-green hover:text-white transition-colors duration-200;
+  }
+  .btn-gold {
+    @apply bg-golf-gold text-golf-dark px-6 py-3 rounded-sm font-semibold tracking-wide
+           hover:bg-golf-gold-light transition-colors duration-200;
+  }
+  .card {
+    @apply bg-white rounded-sm shadow-sm border border-gray-100 overflow-hidden
+           hover:shadow-md transition-shadow duration-200;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-sm
+           focus:outline-none focus:ring-2 focus:ring-golf-green focus:border-transparent
+           bg-white text-golf-dark placeholder-gray-400;
+  }
+  .badge-price-group {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
